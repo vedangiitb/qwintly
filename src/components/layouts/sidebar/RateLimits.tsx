@@ -6,7 +6,12 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { Gauge } from "lucide-react";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { Gauge, Info } from "lucide-react";
 
 export default function RateLimits({ isExpanded }: { isExpanded: boolean }) {
   const { limits, isLoading } = useUserLimits();
@@ -111,11 +116,23 @@ export default function RateLimits({ isExpanded }: { isExpanded: boolean }) {
   }
 
   return (
-    <div className="flex flex-col gap-2.5 px-3 py-3 border-t border-border/40 animate-in fade-in duration-350 select-none">
-      <p className="text-xs font-semibold text-chart-2 uppercase tracking-wide px-1">
-        Usage Limits
-      </p>
-      <div className="flex flex-col gap-2.5 px-1">
+    <div className="flex flex-col gap-2.5 py-3 border-t border-border/40 animate-in fade-in duration-350 select-none">
+      <div className="flex items-center gap-1.5 px-1">
+        <span className="text-xs font-semibold text-chart-2 uppercase tracking-wide">
+          Usage Limits
+        </span>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button className="cursor-help text-muted-foreground/60 hover:text-muted-foreground transition-colors focus:outline-none">
+              <Info className="w-3.5 h-3.5" />
+            </button>
+          </TooltipTrigger>
+          <TooltipContent side="top" align="start" className="max-w-[220px] text-xs p-2.5 leading-relaxed bg-popover text-popover-foreground border border-border shadow-md rounded-xl">
+            Generation limits are valid for free tier. Using BYOK allows unlimited generations.
+          </TooltipContent>
+        </Tooltip>
+      </div>
+      <div className="flex flex-col gap-2.5 px-2">
         {/* Messages */}
         <div className="space-y-1">
           <div className="flex justify-between text-[10px]">
