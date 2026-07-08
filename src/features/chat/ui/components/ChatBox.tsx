@@ -18,13 +18,13 @@ export default function ChatBox({
   setPrompt,
   isResponseLoading,
   generatingsite,
-}: {
+}: Readonly<{
   prompt: string;
   submitPrompt: (e?: React.FormEvent | React.KeyboardEvent) => void;
   setPrompt: (p: string) => void;
   isResponseLoading: boolean;
   generatingsite: boolean;
-}) {
+}>) {
   const isLoading = isResponseLoading || generatingsite;
   const placeholderIndex = useMemo(
     () => Math.floor(Math.random() * PLACEHOLDERS.length),
@@ -36,10 +36,13 @@ export default function ChatBox({
   const renderPromptToHtml = (text: string) => {
     if (!text) return "";
     const escaped = text
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
-    const regex = new RegExp(`(${SELECTED_ELEMENT_PREFIX}\\s+[a-zA-Z0-9_-]+)`, "g");
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;");
+    const regex = new RegExp(
+      String.raw`(${SELECTED_ELEMENT_PREFIX}\s+[a-zA-Z0-9_-]+)`,
+      "g",
+    );
     return escaped.replace(regex, (match) => {
       return `<span contenteditable="false" class="inline-flex items-center px-1.5 py-0.5 mx-0.5 rounded bg-teal-500/20 dark:bg-teal-400/20 text-teal-600 dark:text-teal-400 border border-teal-500/30 font-mono text-[12px] font-semibold align-middle select-all">${match}</span>`;
     });
@@ -125,10 +128,11 @@ export default function ChatBox({
           onInput={handleInput}
           onPaste={handlePaste}
           role="textbox"
+          tabIndex={0}
           aria-multiline="true"
           aria-label="Prompt"
           className={cn(
-            "w-full min-h-[40px] max-h-48 overflow-y-auto bg-transparent px-4 py-2.5 text-sm",
+            "w-full min-h-10 max-h-48 overflow-y-auto bg-transparent px-4 py-2.5 text-sm",
             "border-0 outline-none ring-0 focus:outline-none focus:ring-0",
             "text-stone-900 dark:text-stone-100",
             isLoading && "opacity-70",
@@ -145,8 +149,8 @@ export default function ChatBox({
         aria-label="Send"
         className={cn(
           "h-9 w-9 shrink-0 rounded-full p-0 shadow-xs transition-all duration-300 mb-0.5",
-          canSubmit 
-            ? "bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 hover:scale-105 active:scale-[0.95]" 
+          canSubmit
+            ? "bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 hover:scale-105 active:scale-[0.95]"
             : "bg-stone-200/60 dark:bg-stone-800/60 text-stone-450 dark:text-stone-550 cursor-not-allowed opacity-60",
         )}
       >
