@@ -2,10 +2,10 @@
 
 import { useUserLimits } from "@/features/auth/ui/hooks/useUserLimits";
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { Gauge } from "lucide-react";
 
 export default function RateLimits({ isExpanded }: { isExpanded: boolean }) {
@@ -30,61 +30,103 @@ export default function RateLimits({ isExpanded }: { isExpanded: boolean }) {
 
   if (!isExpanded) {
     return (
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <button className="flex items-center justify-center w-10 h-10 mx-auto mt-4 rounded-lg hover:bg-accent/50 text-muted-foreground hover:text-foreground transition-all duration-200 cursor-pointer active:scale-95">
-            <Gauge className="w-4 h-4 text-stone-500 hover:text-stone-900 dark:hover:text-stone-100" />
+      <Popover>
+        <PopoverTrigger asChild>
+          <button className="flex items-center justify-center w-10 h-10 mx-auto mt-4 rounded-lg hover:bg-accent/50 text-muted-foreground hover:text-foreground transition-all duration-200 cursor-pointer active:scale-95 focus:outline-none">
+            <Gauge className="w-4 h-4 text-muted-foreground hover:text-foreground transition-colors" />
           </button>
-        </TooltipTrigger>
-        <TooltipContent
+        </PopoverTrigger>
+        <PopoverContent
           side="right"
-          className="p-3.5 w-48 space-y-3 border border-stone-200/50 dark:border-stone-800/50 bg-white/95 dark:bg-stone-950/95 backdrop-blur-md shadow-lg rounded-2xl text-xs"
+          sideOffset={14}
+          className="p-4 rounded-3xl shadow-2xl border border-white/10 glass-popover min-w-56 bg-white/20 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-200"
         >
-          <p className="text-[10px] font-semibold text-stone-500 dark:text-stone-400 uppercase tracking-widest border-b border-stone-100 dark:border-stone-850 pb-1.5">
+          <p className="text-xs font-semibold text-chart-2 uppercase tracking-wide border-b border-white/10 pb-2 mb-3">
             Usage Limits
           </p>
-          <div className="space-y-2">
-            <div className="flex justify-between items-center">
-              <span className="text-stone-500">Daily Messages</span>
-              <span className="font-medium">
-                {limits.messageNum}/{limits.messageLimit}
-              </span>
+          <div className="flex flex-col gap-3.5">
+            {/* Messages */}
+            <div className="space-y-1.5">
+              <div className="flex justify-between text-[11px]">
+                <span className="text-muted-foreground font-medium">Daily Messages</span>
+                <span className="font-semibold text-foreground">
+                  {limits.messageNum}/{limits.messageLimit}
+                </span>
+              </div>
+              <div className="h-1.5 w-full bg-black/[0.08] dark:bg-white/[0.08] rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-indigo-500/80 dark:bg-indigo-400/80 rounded-full transition-all duration-500"
+                  style={{ width: `${messagePercentage}%` }}
+                />
+              </div>
             </div>
-            <div className="flex justify-between items-center">
-              <span className="text-stone-500">Weekly Gens</span>
-              <span className="font-medium">
-                {limits.genNum}/{limits.genLimit}
-              </span>
+
+            {/* Weekly Generations */}
+            <div className="space-y-1.5">
+              <div className="flex justify-between text-[11px]">
+                <span className="text-muted-foreground font-medium">Weekly Gens</span>
+                <span className="font-semibold text-foreground">
+                  {limits.genNum}/{limits.genLimit}
+                </span>
+              </div>
+              <div className="h-1.5 w-full bg-black/[0.08] dark:bg-white/[0.08] rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-emerald-500/80 dark:bg-emerald-450/80 rounded-full transition-all duration-500"
+                  style={{ width: `${genPercentage}%` }}
+                />
+              </div>
             </div>
-            <div className="flex justify-between items-center">
-              <span className="text-stone-500">Weekly Deploys</span>
-              <span className="font-medium">
-                {limits.depNum}/{limits.depLimit}
-              </span>
+
+            {/* Weekly Deployments */}
+            <div className="space-y-1.5">
+              <div className="flex justify-between text-[11px]">
+                <span className="text-muted-foreground font-medium">Weekly Deploys</span>
+                <span className="font-semibold text-foreground">
+                  {limits.depNum}/{limits.depLimit}
+                </span>
+              </div>
+              <div className="h-1.5 w-full bg-black/[0.08] dark:bg-white/[0.08] rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-violet-500/80 dark:bg-violet-400/80 rounded-full transition-all duration-500"
+                  style={{ width: `${depPercentage}%` }}
+                />
+              </div>
             </div>
           </div>
-        </TooltipContent>
-      </Tooltip>
+          {/* Glass effect styling to match UserPopover */}
+          <style jsx>{`
+            .glass-popover {
+              background: linear-gradient(
+                120deg,
+                rgba(102, 255, 230, 0.12),
+                rgba(195, 189, 255, 0.13) 70%
+              );
+              backdrop-filter: blur(24px) saturate(180%);
+              box-shadow: 0 12px 60px rgba(80, 68, 204, 0.09);
+            }
+          `}</style>
+        </PopoverContent>
+      </Popover>
     );
   }
 
   return (
-    <div className="flex flex-col gap-3 p-3 mt-4 border-t border-stone-200/30 dark:border-stone-800/30 animate-in fade-in duration-300">
-      <p className="text-[10px] font-semibold text-stone-500 dark:text-stone-400 uppercase tracking-widest px-1">
+    <div className="flex flex-col gap-2.5 px-3 py-3 border-t border-border/40 animate-in fade-in duration-350 select-none">
+      <p className="text-xs font-semibold text-chart-2 uppercase tracking-wide px-1">
         Usage Limits
       </p>
-      <div className="flex flex-col gap-3 rounded-2xl bg-stone-50/45 dark:bg-stone-900/45 border border-stone-200/20 dark:border-stone-800/20 p-3 backdrop-blur-md">
+      <div className="flex flex-col gap-2.5 px-1">
         {/* Messages */}
         <div className="space-y-1">
-          <div className="flex justify-between text-[11px] text-stone-500 dark:text-stone-400">
-            <span>Daily Messages</span>
-            <span className="font-medium text-stone-700 dark:text-stone-300">
+          <div className="flex justify-between text-[10px]">
+            <span className="text-muted-foreground font-medium">Daily Messages</span>
+            <span className="font-semibold text-foreground">
               {limits.messageNum}/{limits.messageLimit}
             </span>
           </div>
-          <div className="h-1.5 w-full bg-stone-200/50 dark:bg-stone-800/50 rounded-full overflow-hidden">
+          <div className="h-1 w-full bg-black/[0.05] dark:bg-white/[0.06] rounded-full overflow-hidden">
             <div
-              className="h-full bg-indigo-500/80 rounded-full transition-all duration-500"
+              className="h-full bg-indigo-500/80 dark:bg-indigo-400/80 rounded-full transition-all duration-500"
               style={{ width: `${messagePercentage}%` }}
             />
           </div>
@@ -92,15 +134,15 @@ export default function RateLimits({ isExpanded }: { isExpanded: boolean }) {
 
         {/* Weekly Generations */}
         <div className="space-y-1">
-          <div className="flex justify-between text-[11px] text-stone-500 dark:text-stone-400">
-            <span>Weekly Gens</span>
-            <span className="font-medium text-stone-700 dark:text-stone-300">
+          <div className="flex justify-between text-[10px]">
+            <span className="text-muted-foreground font-medium">Weekly Gens</span>
+            <span className="font-semibold text-foreground">
               {limits.genNum}/{limits.genLimit}
             </span>
           </div>
-          <div className="h-1.5 w-full bg-stone-200/50 dark:bg-stone-800/50 rounded-full overflow-hidden">
+          <div className="h-1 w-full bg-black/[0.05] dark:bg-white/[0.06] rounded-full overflow-hidden">
             <div
-              className="h-full bg-teal-500/80 rounded-full transition-all duration-500"
+              className="h-full bg-emerald-500/80 dark:bg-emerald-450/80 rounded-full transition-all duration-500"
               style={{ width: `${genPercentage}%` }}
             />
           </div>
@@ -108,15 +150,15 @@ export default function RateLimits({ isExpanded }: { isExpanded: boolean }) {
 
         {/* Weekly Deployments */}
         <div className="space-y-1">
-          <div className="flex justify-between text-[11px] text-stone-500 dark:text-stone-400">
-            <span>Weekly Deploys</span>
-            <span className="font-medium text-stone-700 dark:text-stone-300">
+          <div className="flex justify-between text-[10px]">
+            <span className="text-muted-foreground font-medium">Weekly Deploys</span>
+            <span className="font-semibold text-foreground">
               {limits.depNum}/{limits.depLimit}
             </span>
           </div>
-          <div className="h-1.5 w-full bg-stone-200/50 dark:bg-stone-800/50 rounded-full overflow-hidden">
+          <div className="h-1 w-full bg-black/[0.05] dark:bg-white/[0.06] rounded-full overflow-hidden">
             <div
-              className="h-full bg-violet-500/80 rounded-full transition-all duration-500"
+              className="h-full bg-violet-500/80 dark:bg-violet-400/80 rounded-full transition-all duration-500"
               style={{ width: `${depPercentage}%` }}
             />
           </div>

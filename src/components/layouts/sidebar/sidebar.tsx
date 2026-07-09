@@ -18,7 +18,7 @@ export default function SideBar({
          ${sidebarExpanded ? "translate-x-0 w-full md:w-56" : "-translate-x-full md:translate-x-0 md:w-16"}
       `}
       >
-        <div className="flex flex-col gap-2 min-h-0">
+        <div className="flex flex-col gap-2 min-h-0 flex-1">
           <div>
             <SidebarToggle
               isExpanded={sidebarExpanded}
