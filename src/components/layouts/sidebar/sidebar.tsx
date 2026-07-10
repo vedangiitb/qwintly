@@ -2,6 +2,7 @@
 import NavItems from "./NavItems";
 import RecentChats from "./RecentChats";
 import SidebarToggle from "./SidebarToggle";
+import RateLimits from "./RateLimits";
 
 export default function SideBar({
   sidebarExpanded,
@@ -17,7 +18,7 @@ export default function SideBar({
          ${sidebarExpanded ? "translate-x-0 w-full md:w-56" : "-translate-x-full md:translate-x-0 md:w-16"}
       `}
       >
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 min-h-0">
           <div>
             <SidebarToggle
               isExpanded={sidebarExpanded}
@@ -33,6 +34,8 @@ export default function SideBar({
             setSidebarExpanded={setSidebarExpanded}
           />
         </div>
+
+        <RateLimits isExpanded={sidebarExpanded} />
       </aside>
 
       {!sidebarExpanded && (
