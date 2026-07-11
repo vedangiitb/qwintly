@@ -1,7 +1,9 @@
 "use client";
 
+import { useChatContext } from "@/features/chat/ui/hooks/chatContext";
+import { SELECTED_ELEMENT_PREFIX } from "@/features/chat/ui/hooks/useChat/constants";
 import { generateClient } from "@/features/generate/ui/api/generate.client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { PreviewDomOp } from "../../types/previewDon.types";
 
@@ -56,6 +58,7 @@ export function usePreviewDomEdits(params: {
   chatId: string | null;
 }) {
   const { displayUrl, iframeRef, chatId } = params;
+  const { setPrompt } = useChatContext();
 
   const [editMode, setEditMode] = useState(false);
   const [editingAvailable, setEditingAvailable] = useState(false);
@@ -78,19 +81,21 @@ export function usePreviewDomEdits(params: {
     return `${appliedOps.length} change${appliedOps.length === 1 ? "" : "s"}`;
   }, [appliedOps.length]);
 
-  const postToIframe = (payload: Record<string, unknown>) => {
-    const win = iframeRef.current?.contentWindow;
-    if (!win) return;
-    win.postMessage(
-      { source: IFRAME_EDITOR_SOURCE, ...payload },
-      iframeOrigin ?? "*",
-    );
-  };
+  const postToIframe = useCallback(
+    (payload: Record<string, unknown>) => {
+      const win = iframeRef.current?.contentWindow;
+      if (!win) return;
+      win.postMessage(
+        { source: IFRAME_EDITOR_SOURCE, ...payload },
+        iframeOrigin ?? "*",
+      );
+    },
+    [iframeOrigin, iframeRef],
+  );
 
   useEffect(() => {
     setGenId(getGenIdFromUrl(displayUrl));
     setCurrentRoute(tryGetPathFromUrl(displayUrl));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [displayUrl]);
 
   useEffect(() => {
@@ -136,11 +141,17 @@ export function usePreviewDomEdits(params: {
         setUndoneOps([]);
         return;
       }
+
+      if (data.type === "ELEMENT_SELECTED" && data.id) {
+        const elementId = `${SELECTED_ELEMENT_PREFIX} ${data.id}`;
+        setPrompt((prev) => (prev ? `${prev} ${elementId}` : `${elementId}`));
+        return;
+      }
     };
 
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [editMode, iframeOrigin, iframeRef]);
+  }, [editMode, iframeOrigin, iframeRef, postToIframe, setPrompt]);
 
   const onIframeLoad = () => {
     setEditingAvailable(false);
