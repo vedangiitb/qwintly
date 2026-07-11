@@ -1,5 +1,13 @@
 # Qwintly — AI-Powered Web App Generator
 
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=vedangiitb_qwintly&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=vedangiitb_qwintly)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=vedangiitb_qwintly&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=vedangiitb_qwintly)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=vedangiitb_qwintly&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=vedangiitb_qwintly)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=vedangiitb_qwintly&metric=coverage)](https://sonarcloud.io/summary/new_code?id=vedangiitb_qwintly)
+[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=vedangiitb_qwintly&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=vedangiitb_qwintly)
+[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=vedangiitb_qwintly&metric=bugs)](https://sonarcloud.io/summary/new_code?id=vedangiitb_qwintly)
+[![Technical Debt](https://sonarcloud.io/api/project_badges/measure?project=vedangiitb_qwintly&metric=sqale_index)](https://sonarcloud.io/summary/new_code?id=vedangiitb_qwintly)
+
 Qwintly is an advanced, production-ready AI application generator. Describe what you want to build in plain English, chat with the AI to refine your requirements, and watch as Qwintly automatically architectures, builds, and deploys fully functional Next.js/Tailwind web applications.
 
 ---
