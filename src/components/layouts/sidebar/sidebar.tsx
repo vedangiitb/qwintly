@@ -6,10 +6,10 @@ import SidebarToggle from "./SidebarToggle";
 export default function SideBar({
   sidebarExpanded,
   setSidebarExpanded,
-}: {
+}: Readonly<{
   sidebarExpanded: boolean;
   setSidebarExpanded: React.Dispatch<React.SetStateAction<boolean>>;
-}) {
+}>) {
   return (
     <div className="h-full flex flex-col min-h-0">
       <aside

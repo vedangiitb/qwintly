@@ -171,10 +171,10 @@ export default function PreviewTopbar({
   const showingPreview = Boolean(previewUrl && displayUrl === previewUrl);
 
   const iconButtonBase =
-    "inline-flex items-center justify-center h-8 w-8 rounded-lg transition-colors hover:bg-accent/70 focus-visible:ring-2 focus-visible:ring-ring outline-none disabled:opacity-50 disabled:cursor-not-allowed";
+    "inline-flex items-center justify-center h-8 w-8 rounded-lg transition-colors hover:bg-accent/70 focus-visible:ring-2 focus-visible:ring-ring outline-none disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
 
   const pillButtonBase =
-    "inline-flex items-center justify-center h-8 px-2.5 rounded-lg text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring outline-none disabled:opacity-50 disabled:cursor-not-allowed";
+    "inline-flex items-center justify-center h-8 px-2.5 rounded-lg text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring outline-none disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
 
   if (isMobile) {
     return (

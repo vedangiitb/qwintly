@@ -37,7 +37,7 @@ export default function RenderUserMessage({
 
   return (
     <div className="flex justify-end my-2 sm:my-3 select-text">
-      <div className="md:max-w-[75%] sm:max-w-[70vw] px-5 py-2.5 rounded-[1.25rem] bg-white/35 dark:bg-stone-900/35 text-stone-800 dark:text-stone-200 text-sm shadow-[0_8px_30px_rgba(0,0,0,0.01)] border border-stone-200/35 dark:border-stone-800/35 whitespace-pre-wrap leading-relaxed">
+      <div className="md:max-w-[75%] sm:max-w-[70vw] px-5 py-2.5 rounded-[1.25rem] bg-white/80 dark:bg-stone-800/60 text-stone-800 dark:text-stone-200 text-sm shadow-[0_8px_30px_rgba(0,0,0,0.01)] border border-border/80 dark:border-border whitespace-pre-wrap leading-relaxed">
         {typeof content === "string" ? renderMessageContent(content) : content}
       </div>
     </div>

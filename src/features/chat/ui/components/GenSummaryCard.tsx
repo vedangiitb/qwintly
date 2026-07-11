@@ -122,8 +122,8 @@ export const GenSummaryCard = ({
 
       <div
         className={cn(
-          "overflow-hidden rounded-[1.5rem] border border-stone-200/35 dark:border-stone-800/35 py-0 shadow-[0_8px_30px_rgba(0,0,0,0.01)] backdrop-blur-md",
-          "bg-white/35 dark:bg-stone-900/35 transition-all duration-300",
+          "overflow-hidden rounded-[1.5rem] border border-border/80 dark:border-border py-0 shadow-[0_8px_30px_rgba(0,0,0,0.01)] backdrop-blur-md",
+          "bg-white/80 dark:bg-stone-900/35 transition-all duration-300",
         )}
       >
         <Accordion
@@ -198,7 +198,7 @@ export const GenSummaryCard = ({
                   <div className="space-y-4">
                     <div
                       className={cn(
-                        "grid grid-cols-2 gap-3 rounded-xl border border-stone-200/25 dark:border-stone-800/25 p-3.5",
+                        "grid grid-cols-2 gap-3 rounded-xl border border-border/50 dark:border-border/60 p-3.5",
                         "bg-white/20 dark:bg-stone-950/10",
                       )}
                     >
@@ -240,7 +240,7 @@ export const GenSummaryCard = ({
                         <Button
                           size="sm"
                           variant="secondary"
-                          className="h-8 rounded-full px-4 text-xs font-semibold active:scale-[0.98] transition-all cursor-pointer border border-stone-200/40 dark:border-stone-800/40 bg-white/40 dark:bg-stone-900/40"
+                          className="h-8 rounded-full px-4 text-xs font-semibold active:scale-[0.98] transition-all cursor-pointer border border-border/80 dark:border-border bg-white/60 dark:bg-stone-800/40"
                           onClick={() => updatePreviewUrl(summary.genSessionId)}
                         >
                           <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
@@ -318,7 +318,7 @@ export const GenSummaryCard = ({
                             <li
                               key={`${idx}-${item}`}
                               className={cn(
-                                "rounded-xl border border-stone-200/20 dark:border-stone-850/20 px-3.5 py-2.5",
+                                "rounded-xl border border-border/40 dark:border-border/40 px-3.5 py-2.5",
                                 "bg-white/20 dark:bg-stone-950/10 text-stone-600 dark:text-stone-400 font-mono text-[11px]",
                               )}
                             >

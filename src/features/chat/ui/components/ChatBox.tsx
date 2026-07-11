@@ -103,10 +103,11 @@ export default function ChatBox({
       }}
       className={cn(
         "relative z-10 mx-auto flex w-full max-w-3xl items-end gap-2 shrink-0 my-1 md:my-2 px-1",
-        "rounded-3xl border border-stone-200/40 dark:border-stone-800/40",
-        "bg-white/40 dark:bg-stone-900/40 backdrop-blur-xl",
+        "rounded-3xl border border-border/80 dark:border-border",
+        "bg-white/80 dark:bg-stone-800/60 backdrop-blur-xl",
         "p-1.5 shadow-[0_12px_40px_rgba(28,25,23,0.03)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.18)]",
         "transition-all duration-300 focus-within:border-teal-500/50 focus-within:ring-4 focus-within:ring-teal-500/10",
+        "text-left",
       )}
     >
       <div className="relative flex-1 flex min-w-0">

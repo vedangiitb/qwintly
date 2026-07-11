@@ -89,7 +89,7 @@ export default function PreviewPanel() {
           ref={iframeRef}
           title="Preview of the generated website"
           onLoad={onIframeLoad}
-          className={isMobile ? "w-full flex-1 min-h-125" : ""}
+          className={`custom-scrollbar ${isMobile ? "w-full flex-1 min-h-125" : ""}`}
           style={isMobile ? {
             margin: "auto",
             height: "calc(100vh - 180px)",
