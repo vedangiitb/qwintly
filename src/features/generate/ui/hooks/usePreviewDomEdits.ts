@@ -1,11 +1,32 @@
 "use client";
 
+import { useChatContext } from "@/features/chat/ui/hooks/chatContext";
+import { SELECTED_ELEMENT_PREFIX } from "@/features/chat/ui/hooks/useChat/constants";
 import { generateClient } from "@/features/generate/ui/api/generate.client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { PreviewDomOp } from "../../types/previewDon.types";
 
 const IFRAME_EDITOR_SOURCE = "qwintly-preview-editor";
+
+type PreviewEditorMessage = {
+  source?: unknown;
+  type?: unknown;
+  route?: unknown;
+  op?: unknown;
+  id?: unknown;
+};
+
+const isPreviewEditorMessage = (data: unknown): data is PreviewEditorMessage => (
+  typeof data === "object" &&
+  data !== null &&
+  "source" in data &&
+  (data as PreviewEditorMessage).source === IFRAME_EDITOR_SOURCE
+);
+
+const getRouteFromMessage = (data: PreviewEditorMessage) => (
+  typeof data.route === "string" && data.route.trim() ? data.route : null
+);
 
 const tryGetOrigin = (url: string | null | undefined) => {
   if (!url) return null;
@@ -42,9 +63,7 @@ const tryGetPathFromUrl = (url: string | null | undefined) => {
 
 export const getGenIdFromUrl = (url: string): string | null => {
   if (!url) return null;
-  const match = url.match(
-    /^(?:https?:\/\/)?([0-9a-fA-F-]{36})-(?:dev)?previews\.qwintly\.com(?:\/|$)/,
-  );
+  const match = new RegExp(/^(?:https?:\/\/)?([0-9a-fA-F-]{36})-(?:dev)?previews\.qwintly\.com(?:\/|$)/).exec(url);
 
   return match?.[1] ?? null;
 };
@@ -56,6 +75,7 @@ export function usePreviewDomEdits(params: {
   chatId: string | null;
 }) {
   const { displayUrl, iframeRef, chatId } = params;
+  const { setPrompt } = useChatContext();
 
   const [editMode, setEditMode] = useState(false);
   const [editingAvailable, setEditingAvailable] = useState(false);
@@ -78,19 +98,21 @@ export function usePreviewDomEdits(params: {
     return `${appliedOps.length} change${appliedOps.length === 1 ? "" : "s"}`;
   }, [appliedOps.length]);
 
-  const postToIframe = (payload: Record<string, unknown>) => {
-    const win = iframeRef.current?.contentWindow;
-    if (!win) return;
-    win.postMessage(
-      { source: IFRAME_EDITOR_SOURCE, ...payload },
-      iframeOrigin ?? "*",
-    );
-  };
+  const postToIframe = useCallback(
+    (payload: Record<string, unknown>) => {
+      const win = iframeRef.current?.contentWindow;
+      if (!win) return;
+      win.postMessage(
+        { source: IFRAME_EDITOR_SOURCE, ...payload },
+        iframeOrigin ?? "*",
+      );
+    },
+    [iframeOrigin, iframeRef],
+  );
 
   useEffect(() => {
     setGenId(getGenIdFromUrl(displayUrl));
     setCurrentRoute(tryGetPathFromUrl(displayUrl));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [displayUrl]);
 
   useEffect(() => {
@@ -107,40 +129,44 @@ export function usePreviewDomEdits(params: {
       const iframeWin = iframeRef.current?.contentWindow;
       if (!iframeWin || event.source !== iframeWin) return;
       if (iframeOrigin && event.origin !== iframeOrigin) return;
-      const data = event.data as any;
-      if (!data || data.source !== IFRAME_EDITOR_SOURCE) return;
+      if (!isPreviewEditorMessage(event.data)) return;
 
-      if (data.type === "READY") {
-        setEditingAvailable(true);
-        if (readyTimeoutRef.current) {
-          window.clearTimeout(readyTimeoutRef.current);
-          readyTimeoutRef.current = null;
-        }
-        if (typeof data.route === "string" && data.route.trim()) {
-          setCurrentRoute(data.route);
-        }
-        postToIframe({ type: "SET_EDIT_MODE", enabled: editMode });
-        return;
-      }
+      const route = getRouteFromMessage(event.data);
 
-      if (data.type === "ROUTE") {
-        if (typeof data.route === "string" && data.route.trim()) {
-          setCurrentRoute(data.route);
-        }
-        return;
-      }
+      switch (event.data.type) {
+        case "READY":
+          setEditingAvailable(true);
+          if (readyTimeoutRef.current) {
+            window.clearTimeout(readyTimeoutRef.current);
+            readyTimeoutRef.current = null;
+          }
+          if (route) setCurrentRoute(route);
+          postToIframe({ type: "SET_EDIT_MODE", enabled: editMode });
+          break;
 
-      if (data.type === "OP_CONFIRMED" && data.op) {
-        const op = data.op as PreviewDomOp;
-        setAppliedOps((prev) => [...prev, op]);
-        setUndoneOps([]);
-        return;
+        case "ROUTE":
+          if (route) setCurrentRoute(route);
+          break;
+
+        case "OP_CONFIRMED":
+          if (!event.data.op) break;
+          setAppliedOps((prev) => [...prev, event.data.op as PreviewDomOp]);
+          setUndoneOps([]);
+          break;
+
+        case "ELEMENT_SELECTED":
+          if (typeof event.data.id !== "string" || !event.data.id) break;
+          setPrompt((prev) => {
+            const elementId = `${SELECTED_ELEMENT_PREFIX} ${event.data.id}`;
+            return prev ? `${prev} ${elementId}` : elementId;
+          });
+          break;
       }
     };
 
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [editMode, iframeOrigin, iframeRef]);
+  }, [editMode, iframeOrigin, iframeRef, postToIframe, setPrompt]);
 
   const onIframeLoad = () => {
     setEditingAvailable(false);
@@ -163,7 +189,7 @@ export function usePreviewDomEdits(params: {
 
   const onUndo = () => {
     if (!appliedOps.length) return;
-    const op = appliedOps[appliedOps.length - 1];
+    const op = appliedOps.at(-1);
     setAppliedOps((prev) => prev.slice(0, -1));
     setUndoneOps((prev) => [...prev, op]);
     postToIframe({ type: "REVERT_OP", op });
@@ -171,7 +197,7 @@ export function usePreviewDomEdits(params: {
 
   const onRedo = () => {
     if (!undoneOps.length) return;
-    const op = undoneOps[undoneOps.length - 1];
+    const op = undoneOps.at(-1);
     setUndoneOps((prev) => prev.slice(0, -1));
     setAppliedOps((prev) => [...prev, op]);
     postToIframe({ type: "APPLY_OP", op });

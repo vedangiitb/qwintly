@@ -1,3 +1,4 @@
+import { UserLimitsAndUsage } from "@/features/auth/types/auth.types";
 import { fetchUtil } from "@/utils/fetchUtil";
 
 export type UserPreferences = {
@@ -29,18 +30,32 @@ export async function updatePreferredProvider(input: { provider: string }) {
 }
 
 export async function updatePreferredModel(input: { model: string }) {
-  const response = await fetchUtil<UserPreferences>("/api/preferences/update-model", {
-    method: "POST",
-    body: JSON.stringify(input),
-  });
+  const response = await fetchUtil<UserPreferences>(
+    "/api/preferences/update-model",
+    {
+      method: "POST",
+      body: JSON.stringify(input),
+    },
+  );
 
   return response.data;
 }
 
 export async function toggleByokEnabled(input: { byokEnabled: boolean }) {
-  const response = await fetchUtil<UserPreferences>("/api/preferences/byok-toggle", {
-    method: "POST",
-    body: JSON.stringify(input),
+  const response = await fetchUtil<UserPreferences>(
+    "/api/preferences/byok-toggle",
+    {
+      method: "POST",
+      body: JSON.stringify(input),
+    },
+  );
+
+  return response.data;
+}
+
+export async function getUserLimitsAndUsage() {
+  const response = await fetchUtil<UserLimitsAndUsage>("/api/account/get-rate-limits", {
+    method: "GET",
   });
 
   return response.data;

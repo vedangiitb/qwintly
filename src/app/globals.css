@@ -94,7 +94,7 @@
   --accent: oklch(0.18 0.008 260);
   --accent-foreground: oklch(0.94 0.004 260);
   --destructive: oklch(0.62 0.17 25);
-  --border: oklch(0.94 0.004 260 / 8%);
+  --border: oklch(0.94 0.004 260 / 18%);
   --input: oklch(0.94 0.004 260 / 12%);
   --ring: oklch(0.55 0.14 185); /* Rich modern teal ring */
   --chart-1: oklch(0.49 0.24 264);
@@ -108,7 +108,7 @@
   --sidebar-primary-foreground: oklch(0.94 0.004 260);
   --sidebar-accent: oklch(0.18 0.008 260 / 60%);
   --sidebar-accent-foreground: oklch(0.94 0.004 260);
-  --sidebar-border: oklch(0.94 0.004 260 / 8%);
+  --sidebar-border: oklch(0.94 0.004 260 / 18%);
   --sidebar-ring: oklch(0.55 0.14 185);
 }
 

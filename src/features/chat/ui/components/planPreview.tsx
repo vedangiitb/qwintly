@@ -53,7 +53,7 @@ export function PlanReview({
 
   if (!plan) {
     return (
-      <div className="w-full md:max-w-[95%] rounded-3xl border border-stone-200/35 bg-white/35 p-5 shadow-[0_8px_30px_rgba(0,0,0,0.01)] backdrop-blur-md dark:border-stone-800/35 dark:bg-stone-900/35">
+      <div className="w-full md:max-w-[95%] rounded-3xl border border-border/80 bg-white/80 p-5 shadow-[0_8px_30px_rgba(0,0,0,0.01)] backdrop-blur-md dark:border-border dark:bg-stone-900/35">
         <p className="text-xs leading-relaxed text-stone-500 dark:text-stone-400 select-none">
           {fallbackText || "Plan details are not available for this message."}
         </p>
@@ -100,7 +100,7 @@ export function PlanReview({
 
   return (
     <div className="w-full md:max-w-[95%] space-y-2">
-      <div className="rounded-3xl border border-stone-200/35 bg-white/35 dark:border-stone-800/35 dark:bg-stone-900/35 shadow-[0_8px_30px_rgba(0,0,0,0.01)] backdrop-blur-md overflow-hidden p-4 sm:p-5">
+      <div className="rounded-3xl border border-border/80 bg-white/80 dark:border-border dark:bg-stone-900/35 shadow-[0_8px_30px_rgba(0,0,0,0.01)] backdrop-blur-md overflow-hidden p-4 sm:p-5">
         <div className="flex items-start justify-between gap-3 mb-4">
           <div className="space-y-0.5">
             <h2 className="text-sm font-semibold tracking-tight text-stone-900 dark:text-stone-100">
@@ -126,7 +126,7 @@ export function PlanReview({
         </div>
 
         {isUpdatedPlan ? (
-          <div className="flex items-center justify-between gap-3 bg-stone-100/50 dark:bg-stone-950/20 p-2.5 rounded-xl border border-stone-200/35 dark:border-stone-800/35 mb-4">
+          <div className="flex items-center justify-between gap-3 bg-stone-100/50 dark:bg-stone-950/20 p-2.5 rounded-xl border border-border/60 dark:border-border/60 mb-4">
             <p className="text-xs text-stone-500 dark:text-stone-400">
               Draft plan (updated). Expand to review tasks.
             </p>
@@ -155,7 +155,7 @@ export function PlanReview({
                   </span>
                 </div>
 
-                <div className="overflow-hidden rounded-xl border border-stone-200/30 bg-white/20 dark:border-stone-800/30 dark:bg-stone-950/15">
+                <div className="overflow-hidden rounded-xl border border-border/60 bg-white/20 dark:border-border/60 dark:bg-stone-950/15">
                   {tasks.map((task) => (
                     <div
                       key={task.task_id}
@@ -212,7 +212,7 @@ export function PlanReview({
         ) : null}
 
         {shouldShowApprove ? (
-          <div className="flex justify-end pt-4 mt-4 border-t border-stone-200/30 dark:border-stone-800/30">
+          <div className="flex justify-end pt-4 mt-4 border-t border-border/60 dark:border-border/60">
             <Button
               size="sm"
               onClick={handleApprove}

@@ -147,7 +147,7 @@ export function Questionnaire({ questionSet, fallbackText }: QuestionnaireProps)
 
   if (!questionSet) {
     return (
-      <div className="w-full md:max-w-[95%] rounded-[1.5rem] border border-stone-200/35 bg-white/35 p-5 shadow-[0_8px_30px_rgba(0,0,0,0.01)] backdrop-blur-md dark:border-stone-800/35 dark:bg-stone-900/35">
+      <div className="w-full md:max-w-[95%] rounded-[1.5rem] border border-border/80 bg-white/80 p-5 shadow-[0_8px_30px_rgba(0,0,0,0.01)] backdrop-blur-md dark:border-border dark:bg-stone-900/35">
         <p className="text-xs leading-relaxed text-stone-500 dark:text-stone-400 select-none">
           {fallbackText || "Questions are not available for this message."}
         </p>
@@ -159,7 +159,7 @@ export function Questionnaire({ questionSet, fallbackText }: QuestionnaireProps)
     const hasAnySubmittedAnswers = Object.keys(submittedResponses).length > 0;
     return (
       <div className="w-full md:max-w-[95%] space-y-4 select-none">
-        <div className="rounded-[1.5rem] border border-stone-200/35 bg-white/35 p-6 shadow-[0_8px_30px_rgba(0,0,0,0.01)] backdrop-blur-md dark:border-stone-800/35 dark:bg-stone-900/35">
+        <div className="rounded-[1.5rem] border border-border/80 bg-white/80 p-6 shadow-[0_8px_30px_rgba(0,0,0,0.01)] backdrop-blur-md dark:border-border dark:bg-stone-900/35">
           <h2 className="text-sm font-semibold tracking-tight text-stone-900 dark:text-stone-100">Questionnaire Completed</h2>
           <div className="space-y-4 text-xs text-stone-550 dark:text-stone-400 mt-2">
             <p>
@@ -238,7 +238,7 @@ export function Questionnaire({ questionSet, fallbackText }: QuestionnaireProps)
   return (
     <div
       className={cn(
-        "w-full space-y-6 md:max-w-[95%] bg-white/35 dark:bg-stone-900/35 rounded-[1.5rem] border border-stone-200/35 dark:border-stone-800/35 transition-all text-stone-900 dark:text-stone-100 text-sm p-5 sm:p-6 shadow-[0_8px_30px_rgba(0,0,0,0.01)] backdrop-blur-md",
+        "w-full space-y-6 md:max-w-[95%] bg-white/80 dark:bg-stone-900/35 rounded-[1.5rem] border border-border/80 dark:border-border transition-all text-stone-900 dark:text-stone-100 text-sm p-5 sm:p-6 shadow-[0_8px_30px_rgba(0,0,0,0.01)] backdrop-blur-md",
         submitting && "opacity-60",
       )}
       aria-busy={submitting}
@@ -265,7 +265,7 @@ export function Questionnaire({ questionSet, fallbackText }: QuestionnaireProps)
           />
         </div>
 
-        <div key={currentQuestion.id} className="rounded-2xl border border-stone-200/20 bg-white/20 dark:border-stone-850/20 dark:bg-stone-950/10 p-5 space-y-4 shadow-2xs">
+        <div key={currentQuestion.id} className="rounded-2xl border border-border/40 bg-white/20 dark:border-border/45 dark:bg-stone-950/10 p-5 space-y-4 shadow-2xs">
           <h3 className="text-sm font-semibold tracking-tight text-stone-850 dark:text-stone-150 leading-relaxed">
             {currentQuestion.question}
           </h3>

@@ -6,10 +6,10 @@ import { useCallback, useEffect, useRef } from "react";
 export default function RecentChats({
   isExpanded,
   setSidebarExpanded,
-}: {
+}: Readonly<{
   isExpanded: boolean;
   setSidebarExpanded: React.Dispatch<React.SetStateAction<boolean>>;
-}) {
+}>) {
   const {
     recentChats,
     recentChatsCursor,
@@ -62,15 +62,24 @@ export default function RecentChats({
 
   if (!isExpanded) return null;
 
+  let emptyStateMessage: string;
+  if (error?.toLowerCase().includes("recent chats")) {
+    emptyStateMessage = error;
+  } else if (isLoadingRecentChats) {
+    emptyStateMessage = "Loading recent chats…";
+  } else {
+    emptyStateMessage = "Your recent chats will be shown here.";
+  }
+
   return (
-    <div className="flex flex-col mt-4 border-t pt-4 h-[55vh] custom-scrollbar">
+    <div className="flex flex-col mt-4 border-t pt-4 flex-1 min-h-0 custom-scrollbar">
       <p className="text-xs font-semibold text-chart-2 uppercase tracking-wide mb-2 px-1">
         Recent Chats
       </p>{" "}
       <div
         ref={scrollContainerRef}
         onScroll={maybeLoadMore}
-        className="h-[50vh] overflow-y-auto"
+        className="flex-1 min-h-0 overflow-y-auto"
       >
         {recentChats.length ? (
           <div className="flex flex-col gap-1 text-sm">
@@ -103,11 +112,7 @@ export default function RecentChats({
           </div>
         ) : (
           <p className="text-muted-foreground text-xs px-1">
-            {error?.toLowerCase().includes("recent chats")
-              ? error
-              : isLoadingRecentChats
-                ? "Loading recent chats…"
-                : "Your recent chats will be shown here."}
+            {emptyStateMessage}
           </p>
         )}
       </div>

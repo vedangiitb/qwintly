@@ -87,8 +87,8 @@ const defaultCard = (displayMessage: string) => {
     <div
       className={cn(
         "w-full md:max-w-[75%] px-5 py-3.5 rounded-[1.25rem] select-text",
-        "bg-white/35 dark:bg-stone-900/35 text-stone-800 dark:text-stone-200 text-sm leading-relaxed",
-        "border border-stone-200/35 dark:border-stone-800/35 shadow-[0_8px_30px_rgba(0,0,0,0.01)] transition-all",
+        "bg-white/80 dark:bg-stone-900/35 text-stone-800 dark:text-stone-200 text-sm leading-relaxed",
+        "border border-border/80 dark:border-border shadow-[0_8px_30px_rgba(0,0,0,0.01)] transition-all",
       )}
     >
       <MarkdownBody displayMessage={displayMessage} />
@@ -104,7 +104,7 @@ const MarkdownBody = ({ displayMessage }: { displayMessage: string }) => {
           return (
             <code
               className={cn(
-                "rounded bg-stone-200/60 dark:bg-stone-800/60 px-1.5 py-0.5 text-xs font-mono text-teal-650 dark:text-teal-350 font-semibold",
+                "rounded bg-stone-200/60 dark:bg-stone-900/35 px-1.5 py-0.5 text-xs font-mono text-teal-650 dark:text-teal-350 font-semibold",
                 className,
               )}
               {...props}

@@ -102,6 +102,7 @@ When calling \`update_plan\`:
     - User goal of the section/page.
     - Core components/features to build.
     - Specific tone or style notes derived from \`collectedContext.branding\`.
+    - **Selected Element Target (CRITICAL)**: If the user's message references specific element IDs (prefixed with \`#selected_el\`, e.g., \`#selected_el el_xyz123\`), you **MUST** include the exact same prefix and ID (\`#selected_el el_xyz123\`) inside the task's \`description\`. This is required for the compiler to locate and update the correct element in the DOM. Do not omit or change this identifier.
 
 ## Lifecycle Rules for Plans
 - **Editable states**: Plan status is null, \`pending\`, or \`updated\` -> You can modify and update this plan.

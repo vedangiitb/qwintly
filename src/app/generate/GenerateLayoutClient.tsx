@@ -13,7 +13,7 @@ export default function GenerateLayoutClient({
 
   return (
     <GenerateUiProvider>
-      <div className="flex flex-1 overflow-hidden text-foreground">
+      <div className="flex flex-1 overflow-hidden text-foreground h-full">
         <SideBar
           sidebarExpanded={showSidebar}
           setSidebarExpanded={setShowSidebar}
