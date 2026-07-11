@@ -18,54 +18,78 @@ export default function ChatBox({
   setPrompt,
   isResponseLoading,
   generatingsite,
-}: Readonly<{
+}: {
   prompt: string;
   submitPrompt: (e?: React.FormEvent | React.KeyboardEvent) => void;
   setPrompt: (p: string) => void;
   isResponseLoading: boolean;
   generatingsite: boolean;
-}>) {
+}) {
   const isLoading = isResponseLoading || generatingsite;
   const placeholderIndex = useMemo(
     () => Math.floor(Math.random() * PLACEHOLDERS.length),
     [],
   );
 
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const overlayRef = useRef<HTMLDivElement>(null);
+  const editableRef = useRef<HTMLDivElement>(null);
 
-  const handleScroll = () => {
-    if (textareaRef.current && overlayRef.current) {
-      overlayRef.current.scrollTop = textareaRef.current.scrollTop;
+  const renderPromptToHtml = (text: string) => {
+    if (!text) return "";
+    const escaped = text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+    const regex = new RegExp(`(${SELECTED_ELEMENT_PREFIX}\\s+[a-zA-Z0-9_-]+)`, "g");
+    return escaped.replace(regex, (match) => {
+      return `<span contenteditable="false" class="inline-flex items-center px-1.5 py-0.5 mx-0.5 rounded bg-teal-500/20 dark:bg-teal-400/20 text-teal-600 dark:text-teal-400 border border-teal-500/30 font-mono text-[12px] font-semibold align-middle select-all">${match}</span>`;
+    });
+  };
+
+  // Synchronize prompt state to contenteditable DOM
+  useEffect(() => {
+    const el = editableRef.current;
+    if (!el) return;
+
+    const currentText = el.innerText || "";
+    if (currentText !== prompt) {
+      if (!prompt) {
+        el.innerHTML = "";
+      } else {
+        el.innerHTML = renderPromptToHtml(prompt);
+
+        // Restore cursor position to the end if focused
+        if (document.activeElement === el) {
+          const range = document.createRange();
+          const sel = window.getSelection();
+          range.selectNodeContents(el);
+          range.collapse(false);
+          if (sel) {
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+        }
+      }
+    }
+  }, [prompt]);
+
+  const handleInput = (e: React.FormEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    setPrompt(el.innerText || "");
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      if (canSubmit) {
+        submitPrompt(e);
+      }
     }
   };
 
-  /* Auto-grow textarea */
-  useEffect(() => {
-    const el = textareaRef.current;
-    if (!el) return;
-
-    el.style.height = "0px";
-    el.style.height = Math.min(el.scrollHeight, 192) + "px";
-  }, [prompt]);
-
-  const renderHighlight = (text: string) => {
-    if (!text) return null;
-    const regex = new RegExp(`(${SELECTED_ELEMENT_PREFIX}\\s+[a-zA-Z0-9_-]+)`, "g");
-    const parts = text.split(regex);
-    return parts.map((part, index) => {
-      if (part.startsWith(SELECTED_ELEMENT_PREFIX) && part.length > 1) {
-        return (
-          <span
-            key={SELECTED_ELEMENT_PREFIX + index}
-            className="bg-teal-500/25 dark:bg-teal-400/35 rounded text-transparent"
-          >
-            {part}
-          </span>
-        );
-      }
-      return part;
-    });
+  const handlePaste = (e: React.ClipboardEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    const text = e.clipboardData.getData("text/plain");
+    document.execCommand("insertText", false, text);
   };
 
   const canSubmit = prompt.trim().length > 0 && !isLoading;
@@ -86,39 +110,26 @@ export default function ChatBox({
       )}
     >
       <div className="relative flex-1 flex min-w-0">
-        {/* Highlight overlay */}
-        <div
-          ref={overlayRef}
-          className="absolute inset-0 px-4 py-2.5 text-sm font-sans text-transparent select-none pointer-events-none whitespace-pre-wrap break-words overflow-y-auto max-h-48"
-          style={{
-            lineHeight: "1.25rem",
-            scrollbarWidth: "none",
-            msOverflowStyle: "none",
-          }}
-        >
-          {renderHighlight(prompt)}
-          {prompt.endsWith("\n") ? "\n" : ""}
-        </div>
+        {/* Placeholder */}
+        {!prompt && (
+          <div className="absolute left-4 top-2.5 text-sm text-stone-400 dark:text-stone-500 pointer-events-none select-none">
+            {PLACEHOLDERS[placeholderIndex]}
+          </div>
+        )}
 
-        <textarea
-          ref={textareaRef}
-          value={prompt}
-          onChange={(e) => setPrompt(e.target.value)}
-          onScroll={handleScroll}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey) {
-              e.preventDefault();
-              if (canSubmit) submitPrompt(e);
-            }
-          }}
-          placeholder={PLACEHOLDERS[placeholderIndex]}
-          rows={1}
+        <div
+          ref={editableRef}
+          contentEditable={!isLoading}
+          onKeyDown={handleKeyDown}
+          onInput={handleInput}
+          onPaste={handlePaste}
+          role="textbox"
+          aria-multiline="true"
           aria-label="Prompt"
           className={cn(
-            "flex-1 resize-none bg-transparent px-4 py-2.5 text-sm",
+            "w-full min-h-[40px] max-h-48 overflow-y-auto bg-transparent px-4 py-2.5 text-sm",
             "border-0 outline-none ring-0 focus:outline-none focus:ring-0",
-            "max-h-48 text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500",
-            "appearance-none relative z-10",
+            "text-stone-900 dark:text-stone-100",
             isLoading && "opacity-70",
           )}
           style={{
@@ -132,9 +143,9 @@ export default function ChatBox({
         disabled={!canSubmit}
         aria-label="Send"
         className={cn(
-          "h-9 w-9 shrink-0 rounded-full p-0 shadow-xs transition-all duration-300",
-          canSubmit
-            ? "bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 hover:scale-105 active:scale-[0.95]"
+          "h-9 w-9 shrink-0 rounded-full p-0 shadow-xs transition-all duration-300 mb-0.5",
+          canSubmit 
+            ? "bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 hover:scale-105 active:scale-[0.95]" 
             : "bg-stone-200/60 dark:bg-stone-800/60 text-stone-450 dark:text-stone-550 cursor-not-allowed opacity-60",
         )}
       >
