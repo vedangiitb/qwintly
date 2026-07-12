@@ -7,7 +7,9 @@ import {
 import { Search, SquarePen } from "lucide-react";
 import { useRouter } from "next/navigation";
 
-export default function NavItems({ isExpanded }: { isExpanded: boolean }) {
+export default function NavItems({
+  isExpanded,
+}: Readonly<{ isExpanded: boolean }>) {
   const router = useRouter();
 
   const navItems = [
