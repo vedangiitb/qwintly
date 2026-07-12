@@ -13,7 +13,9 @@ import {
 } from "@/components/ui/tooltip";
 import { Gauge, Info } from "lucide-react";
 
-export default function RateLimits({ isExpanded }: { isExpanded: boolean }) {
+export default function RateLimits({
+  isExpanded,
+}: Readonly<{ isExpanded: boolean }>) {
   const { limits, isLoading } = useUserLimits();
 
   if (isLoading || !limits) {
@@ -22,15 +24,15 @@ export default function RateLimits({ isExpanded }: { isExpanded: boolean }) {
 
   const messagePercentage = Math.min(
     100,
-    (limits.messageNum / (limits.messageLimit || 1)) * 100
+    (limits.messageNum / (limits.messageLimit || 1)) * 100,
   );
   const genPercentage = Math.min(
     100,
-    (limits.genNum / (limits.genLimit || 1)) * 100
+    (limits.genNum / (limits.genLimit || 1)) * 100,
   );
   const depPercentage = Math.min(
     100,
-    (limits.depNum / (limits.depLimit || 1)) * 100
+    (limits.depNum / (limits.depLimit || 1)) * 100,
   );
 
   if (!isExpanded) {
@@ -53,12 +55,14 @@ export default function RateLimits({ isExpanded }: { isExpanded: boolean }) {
             {/* Messages */}
             <div className="space-y-1.5">
               <div className="flex justify-between text-[11px]">
-                <span className="text-muted-foreground font-medium">Daily Messages</span>
+                <span className="text-muted-foreground font-medium">
+                  Daily Messages
+                </span>
                 <span className="font-semibold text-foreground">
                   {limits.messageNum}/{limits.messageLimit}
                 </span>
               </div>
-              <div className="h-1.5 w-full bg-black/[0.08] dark:bg-white/[0.08] rounded-full overflow-hidden">
+              <div className="h-1.5 w-full bg-black/8 dark:bg-white/8 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-indigo-500/80 dark:bg-indigo-400/80 rounded-full transition-all duration-500"
                   style={{ width: `${messagePercentage}%` }}
@@ -69,12 +73,14 @@ export default function RateLimits({ isExpanded }: { isExpanded: boolean }) {
             {/* Weekly Generations */}
             <div className="space-y-1.5">
               <div className="flex justify-between text-[11px]">
-                <span className="text-muted-foreground font-medium">Weekly Gens</span>
+                <span className="text-muted-foreground font-medium">
+                  Weekly Gens
+                </span>
                 <span className="font-semibold text-foreground">
                   {limits.genNum}/{limits.genLimit}
                 </span>
               </div>
-              <div className="h-1.5 w-full bg-black/[0.08] dark:bg-white/[0.08] rounded-full overflow-hidden">
+              <div className="h-1.5 w-full bg-black/8 dark:bg-white/8 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-emerald-500/80 dark:bg-emerald-450/80 rounded-full transition-all duration-500"
                   style={{ width: `${genPercentage}%` }}
@@ -85,12 +91,14 @@ export default function RateLimits({ isExpanded }: { isExpanded: boolean }) {
             {/* Weekly Deployments */}
             <div className="space-y-1.5">
               <div className="flex justify-between text-[11px]">
-                <span className="text-muted-foreground font-medium">Weekly Deploys</span>
+                <span className="text-muted-foreground font-medium">
+                  Weekly Deploys
+                </span>
                 <span className="font-semibold text-foreground">
                   {limits.depNum}/{limits.depLimit}
                 </span>
               </div>
-              <div className="h-1.5 w-full bg-black/[0.08] dark:bg-white/[0.08] rounded-full overflow-hidden">
+              <div className="h-1.5 w-full bg-black/8 dark:bg-white/8 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-violet-500/80 dark:bg-violet-400/80 rounded-full transition-all duration-500"
                   style={{ width: `${depPercentage}%` }}
@@ -127,8 +135,13 @@ export default function RateLimits({ isExpanded }: { isExpanded: boolean }) {
               <Info className="w-3.5 h-3.5" />
             </button>
           </TooltipTrigger>
-          <TooltipContent side="top" align="start" className="max-w-[220px] text-xs p-2.5 leading-relaxed bg-popover text-popover-foreground border border-border shadow-md rounded-xl">
-            Generation limits are valid for free tier. Using BYOK allows unlimited generations.
+          <TooltipContent
+            side="top"
+            align="start"
+            className="max-w-55 text-xs p-2.5 leading-relaxed bg-popover text-popover-foreground border border-border shadow-md rounded-xl"
+          >
+            Generation limits are valid for free tier. Using BYOK allows
+            unlimited generations.
           </TooltipContent>
         </Tooltip>
       </div>
@@ -136,12 +149,14 @@ export default function RateLimits({ isExpanded }: { isExpanded: boolean }) {
         {/* Messages */}
         <div className="space-y-1">
           <div className="flex justify-between text-[10px]">
-            <span className="text-muted-foreground font-medium">Daily Messages</span>
+            <span className="text-muted-foreground font-medium">
+              Daily Messages
+            </span>
             <span className="font-semibold text-foreground">
               {limits.messageNum}/{limits.messageLimit}
             </span>
           </div>
-          <div className="h-1 w-full bg-black/[0.05] dark:bg-white/[0.06] rounded-full overflow-hidden">
+          <div className="h-1 w-full bg-black/5 dark:bg-white/6 rounded-full overflow-hidden">
             <div
               className="h-full bg-indigo-500/80 dark:bg-indigo-400/80 rounded-full transition-all duration-500"
               style={{ width: `${messagePercentage}%` }}
@@ -152,12 +167,14 @@ export default function RateLimits({ isExpanded }: { isExpanded: boolean }) {
         {/* Weekly Generations */}
         <div className="space-y-1">
           <div className="flex justify-between text-[10px]">
-            <span className="text-muted-foreground font-medium">Weekly Gens</span>
+            <span className="text-muted-foreground font-medium">
+              Weekly Gens
+            </span>
             <span className="font-semibold text-foreground">
               {limits.genNum}/{limits.genLimit}
             </span>
           </div>
-          <div className="h-1 w-full bg-black/[0.05] dark:bg-white/[0.06] rounded-full overflow-hidden">
+          <div className="h-1 w-full bg-black/5 dark:bg-white/6 rounded-full overflow-hidden">
             <div
               className="h-full bg-emerald-500/80 dark:bg-emerald-450/80 rounded-full transition-all duration-500"
               style={{ width: `${genPercentage}%` }}
@@ -168,12 +185,14 @@ export default function RateLimits({ isExpanded }: { isExpanded: boolean }) {
         {/* Weekly Deployments */}
         <div className="space-y-1">
           <div className="flex justify-between text-[10px]">
-            <span className="text-muted-foreground font-medium">Weekly Deploys</span>
+            <span className="text-muted-foreground font-medium">
+              Weekly Deploys
+            </span>
             <span className="font-semibold text-foreground">
               {limits.depNum}/{limits.depLimit}
             </span>
           </div>
-          <div className="h-1 w-full bg-black/[0.05] dark:bg-white/[0.06] rounded-full overflow-hidden">
+          <div className="h-1 w-full bg-black/5 dark:bg-white/6 rounded-full overflow-hidden">
             <div
               className="h-full bg-violet-500/80 dark:bg-violet-400/80 rounded-full transition-all duration-500"
               style={{ width: `${depPercentage}%` }}

@@ -9,10 +9,10 @@ import { SidebarClose, SidebarIcon } from "lucide-react";
 export default function SidebarToggle({
   isExpanded,
   onToggle,
-}: {
+}: Readonly<{
   isExpanded: boolean;
   onToggle: () => void;
-}) {
+}>) {
   return (
     <div className={`flex items-center  ${isExpanded ? "justify-end" : ""}`}>
       <Tooltip>
